@@ -77,6 +77,29 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  // --- Event popup ---
+
+  var eventPopup = document.getElementById("event-popup");
+  var eventPopupKey = "givingTuesday2026PopupDismissed";
+  if (eventPopup) {
+    if (sessionStorage.getItem(eventPopupKey) === "true") {
+      eventPopup.classList.add("hidden");
+    } else {
+      document.getElementById("event-popup-close").addEventListener("click", dismissEventPopup);
+      eventPopup.addEventListener("click", function (e) {
+        if (e.target === eventPopup) dismissEventPopup();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !eventPopup.classList.contains("hidden")) dismissEventPopup();
+      });
+    }
+  }
+
+  function dismissEventPopup() {
+    eventPopup.classList.add("hidden");
+    sessionStorage.setItem(eventPopupKey, "true");
+  }
+
   // --- Disable drag on linked images ---
 
   document.querySelectorAll("a img").forEach(function (img) {
