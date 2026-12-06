@@ -1,6 +1,6 @@
 {#- Landing page event popup, configured in src/_data/popup.js. See AGENTS.md. -#}
 {%- if popup %}
-{%- set zeffyModal = "https://www.zeffy.com/embed/donation-form/" + popup.zeffyForm + "?modal=true" if popup.zeffyForm %}
+{%- set zeffyModal = popup.zeffyModal %}
 <div id="event-popup" data-popup-id="{{ popup.id }}" data-expires="{{ popup.expires }}"
   role="dialog" aria-modal="true" aria-label="{{ popup.alt }}"
   class="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4">

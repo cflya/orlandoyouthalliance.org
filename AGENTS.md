@@ -80,11 +80,28 @@ const popup = {
   ```md
   ---
   permalink: /giving-tuesday/
-  redirect: https://www.zeffy.com/en-US/donation-form/<slug>
+  redirect: https://www.zeffy.com/en-US/donation-form/<slug>?utm_source=shortlink-giving-tuesday
   layout: layouts/redirect.njk
   eleventyExcludeFromCollections: true
   ---
   ```
+
+### Donation source tracking
+
+Zeffy records the `utm_source` on a donation form link with each completed
+donation, in the dashboard and in exports. That shows which links bring in
+money. Zeffy only keeps `utm_source` (not `utm_medium` or `utm_campaign`), so
+the source value itself says where the link was. It only works on Zeffy
+**donation** forms, not event or ticket forms.
+
+- **Popups:** added automatically as `website-popup-<id>`. Don't add one to
+  `url` yourself.
+- **Every other Zeffy donation link on the site** (buttons, embeds, short
+  links): add `utm_source` with a lowercase, hyphenated value that names the
+  placement, for example `website-donate-page` or `shortlink-giving-tuesday`.
+  For embed links, append it after `?modal=true` with `&`.
+- When the requester will share links elsewhere, suggest one per channel,
+  such as `?utm_source=email-december-newsletter` or `?utm_source=instagram`.
 
 ### Removing a popup
 
