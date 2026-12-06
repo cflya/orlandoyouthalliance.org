@@ -77,12 +77,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // --- Event popup ---
+  // --- Event popup (configured in src/_data/popup.js) ---
 
   var eventPopup = document.getElementById("event-popup");
-  var eventPopupKey = "givingTuesday2026PopupDismissed";
   if (eventPopup) {
-    if (sessionStorage.getItem(eventPopupKey) === "true") {
+    var eventPopupKey = "eventPopupDismissed:" + eventPopup.dataset.popupId;
+    var expiresAt = Date.parse(eventPopup.dataset.expires);
+    // Expired (page was built before the deadline) or already dismissed this session
+    if (!(Date.now() < expiresAt) || sessionStorage.getItem(eventPopupKey) === "true") {
       eventPopup.classList.add("hidden");
     } else {
       document.getElementById("event-popup-close").addEventListener("click", dismissEventPopup);
